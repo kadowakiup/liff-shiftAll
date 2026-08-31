@@ -7,7 +7,9 @@ let TARGET_MONTH;
 let TARGET_MONTH_TYPE;
 
 // 休業日の設定（YYYY-MM-DD形式）
-const holidays = [];
+const holidays = [
+  "2026-09-05"
+];
 
 const startRules = {
   12: ["00", "15", "30", "45"], 13: ["00", "15", "30"], 15: ["00", "15", "30", "45"],
