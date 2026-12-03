@@ -63,7 +63,7 @@ window.onload = async function () {
     const now = new Date();
     const currentYear = now.getFullYear();
     const currentMonth = now.getMonth() + 1;
-    
+
     let nextYear = currentYear;
     let nextMonth = currentMonth + 1;
     if (nextMonth > 12) {
@@ -71,17 +71,34 @@ window.onload = async function () {
       nextYear += 1;
     }
 
+    // 一時的に翌月のシフト提出を止めるフラグ（再開するときは false にする）
+    const isNextMonthDisabled = true;
+
     // ボタンのテキストを設定
     btnCurrent.textContent = `${currentMonth}月分`;
-    btnNext.textContent = `${nextMonth}月分`;
-    
+    btnNext.textContent = isNextMonthDisabled ? `${nextMonth}月分（受付停止中）` : `${nextMonth}月分`;
+
     // 月選択ボタンを表示
     monthSelector.style.display = "block";
 
     // ボタンが押された時の処理
     btnCurrent.onclick = () => fetchAndRenderShifts(currentYear, currentMonth, "今月", idToken);
-    btnNext.onclick = () => fetchAndRenderShifts(nextYear, nextMonth, "来月", idToken);
 
+    if (isNextMonthDisabled) {
+      btnNext.disabled = true;
+      btnNext.onclick = null;
+      btnNext.style.backgroundColor = "#cccccc";
+      btnNext.style.color = "#666666";
+      btnNext.style.cursor = "not-allowed";
+      btnNext.style.opacity = "0.7";
+    } else {
+      btnNext.disabled = false;
+      btnNext.onclick = () => fetchAndRenderShifts(nextYear, nextMonth, "来月", idToken);
+      btnNext.style.backgroundColor = "";
+      btnNext.style.color = "";
+      btnNext.style.cursor = "pointer";
+      btnNext.style.opacity = "";
+    }
   } catch (err) {
     console.error(err);
     resultDiv.innerHTML = `<p style="color: red; text-align: center;">初期化エラー: ${err.message}</p>`;
